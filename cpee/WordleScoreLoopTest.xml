@@ -1,0 +1,151 @@
+<testset xmlns="http://cpee.org/ns/properties/2.0">
+  <executionhandler>ruby</executionhandler>
+  <dataelements/>
+  <documents/>
+  <endpoints>
+    <user>https-post://cpee.org/services/timeout-user.php</user>
+    <auto>https-post://cpee.org/services/timeout-auto.php</auto>
+    <subprocess>https-post://cpee.org/flow/start/url/</subprocess>
+    <timeout>https-post://cpee.org/services/timeout.php</timeout>
+    <send>https-post://cpee.org/ing/correlators/message/send/</send>
+    <receive>https-get://cpee.org/ing/correlators/message/receive/</receive>
+  </endpoints>
+  <attributes>
+    <info>WordleScoreLoopTest</info>
+    <creator>Christine Ashcreek</creator>
+    <author>Christine Ashcreek</author>
+    <modeltype>CPEE</modeltype>
+    <guarded>none</guarded>
+    <guarded_id/>
+    <model_uuid>6df7167f-4305-4a28-b066-93be3e0191c5</model_uuid>
+    <model_version/>
+    <theme>extended</theme>
+    <design_dir>Teaching.dir/Prak.dir/TUM-Prak-26-WS.dir/YingnanLiu.dir</design_dir>
+    <design_stage>development</design_stage>
+  </attributes>
+  <dslx>
+    <description xmlns="http://cpee.org/ns/description/1.0" change="Task a6 had its &quot;label&quot; changed.">
+      <manipulate id="a1" label="Initialize Test Game">
+        <code>data.wordLength = 3
+data.secretWord = "CAT"
+data.guess = "ART"
+data.scores = []</code>
+        <annotations>
+          <_logging_behavior>
+            <_exclude>false</_exclude>
+          </_logging_behavior>
+          <_context_data_analysis>
+            <probes/>
+          </_context_data_analysis>
+        </annotations>
+      </manipulate>
+      <manipulate id="a2" label="Evaluate Guess">
+        <code>secret = data.secretWord.chars
+guess = data.guess.chars
+
+raise "Invalid word length" unless
+  secret.length == guess.length &amp;&amp;
+  secret.length == data.wordLength
+
+scores = Array.new(secret.length, 0)
+remaining = secret.dup
+
+# Pass 1: Exact matches
+guess.each_with_index do |letter, i|
+  if letter == secret[i]
+    scores[i] = 2
+    remaining[i] = nil
+  end
+end
+
+# Pass 2: Correct letters in wrong positions
+guess.each_with_index do |letter, i|
+  next if scores[i] == 2
+
+  j = remaining.index(letter)
+
+  unless j.nil?
+    scores[i] = 1
+    remaining[j] = nil
+  end
+end
+
+# Save the result in CPEE
+data.scores = scores</code>
+        <annotations>
+          <_logging_behavior>
+            <_exclude>false</_exclude>
+          </_logging_behavior>
+          <_context_data_analysis>
+            <probes/>
+          </_context_data_analysis>
+        </annotations>
+      </manipulate>
+      <manipulate id="a3" label="Initialize Column">
+        <code>data.column = 1
+data.currentScore = nil
+data.processedScores = []</code>
+        <annotations>
+          <_logging_behavior>
+            <_exclude>false</_exclude>
+          </_logging_behavior>
+          <_context_data_analysis>
+            <probes/>
+          </_context_data_analysis>
+        </annotations>
+      </manipulate>
+      <loop eid="e1" mode="pre_test" condition="data.column &lt;= data.scores.length">
+        <manipulate id="a4" label="Get Current Score">
+          <code>data.currentScore = data.scores[data.column - 1]</code>
+          <annotations>
+            <_logging_behavior>
+              <_exclude>false</_exclude>
+            </_logging_behavior>
+            <_context_data_analysis>
+              <probes/>
+            </_context_data_analysis>
+          </annotations>
+        </manipulate>
+        <manipulate id="a5" label="Simulate Register Write">
+          <code>data.processedScores = data.processedScores + [data.currentScore]</code>
+          <annotations>
+            <_logging_behavior>
+              <_exclude>false</_exclude>
+            </_logging_behavior>
+            <_context_data_analysis>
+              <probes/>
+            </_context_data_analysis>
+          </annotations>
+        </manipulate>
+        <manipulate id="a6" label="Increment Column">
+          <code>data.column = data.column + 1</code>
+          <annotations>
+            <_logging_behavior>
+              <_exclude>false</_exclude>
+            </_logging_behavior>
+            <_context_data_analysis>
+              <probes/>
+            </_context_data_analysis>
+          </annotations>
+        </manipulate>
+        <_probability>
+          <_probability_min/>
+          <_probability_max/>
+          <_probability_avg/>
+        </_probability>
+        <_annotations>
+          <_generic/>
+          <_logging_behavior>
+            <_iteration>false</_iteration>
+          </_logging_behavior>
+        </_annotations>
+      </loop>
+    </description>
+  </dslx>
+  <transformation>
+    <description type="copy"/>
+    <dataelements type="none"/>
+    <endpoints type="none"/>
+    <dslx type="copy" extension="xml"/>
+  </transformation>
+</testset>
