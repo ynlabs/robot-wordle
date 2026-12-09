@@ -1,0 +1,42 @@
+
+# Wordle Grid Geometry Test
+# Mathematics and logging only. No robot motion.
+
+word_length = 4
+max_guesses = 3
+
+cell_width = 0.020
+cell_height = 0.020
+
+# Fictional origin, not the lab's actual draw_origin
+grid_origin = p[0.300, 0.200, 0.100, 0, 0, 0]
+
+dot_count = 0
+dot_row = 0
+
+while dot_row <= max_guesses:
+
+  dot_col = 0
+
+  while dot_col <= word_length:
+
+    x_offset = dot_col * cell_width
+    y_offset = dot_row * cell_height
+
+    relative_pose = p[x_offset, y_offset, 0, 0, 0, 0]
+
+    target_pose = pose_trans(grid_origin, relative_pose)
+
+    textmsg("Dot: ", [dot_row, dot_col])
+    textmsg("Target pose: ", target_pose)
+
+    dot_count = dot_count + 1
+    dot_col = dot_col + 1
+
+  end
+
+  dot_row = dot_row + 1
+
+end
+
+textmsg("Total dots: ", dot_count)
